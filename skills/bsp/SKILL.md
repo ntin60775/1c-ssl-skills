@@ -1,32 +1,11 @@
 ---
 name: bsp
-description: "БСП / библиотечная интеграция 1С. Scope before opening: Read base-common.md for an error message next to a form field and Отказ when standard subsystems are used. Changing only an existing form element property (caption, visibility) is a platform task: answer without opening this skill. Explicit BSP API review, including method existence, overrides that exclusion. In standard subsystems, exported common module ВызовСервера / СлужебныйПрограммныйИнтерфейс stability or client/server execution -> fundamentals.md. A migration/update handler saving via a library without business logic/exchange registration -> update.md even without a BSP name or version. Pure BSL or platform-only exchange -> skip. References verify BSP 3.1.11 only."
+description: 'БСП 3.1.11 — библиотека стандартных подсистем 1С. Если подключены стандартные подсистемы и нужно показать ошибку у поля при записи с Отказ, обязательно открой этот скил и base-common.md, даже без слова «БСП» в запросе. Проверка методов и сигнатур БСП всегда требует скила; ВызовСервера и стабильность API — fundamentals.md. Для библиотечной записи при обновлении открой update.md. Только свойство элемента формы (заголовок, видимость), чистый BSL или штатная регистрация изменений узла на платформе — отвечай без открытия скила.'
 whenToUse: "Нужно вызвать подсистему БСП из прикладного кода, выбрать правильный публичный метод/общий модуль, сверить сигнатуру или регион API, решить — стабильный API или служебный/устаревший."
 license: "MIT"
 ---
 
-# Using 1C:BSP 3.1.11 in application code
-
-This router is ASCII-only so that its initial read is safe even with a legacy
-Windows stdout code page. The task references remain UTF-8 Russian, with exact
-BSL names, signatures, regions, parameters, examples and pitfalls.
-
-## Reading UTF-8 files on Windows
-
-Use a native UTF-8 reader: `rg -n . -- "PATH"` reads a file; rg patterns and
-`-A`/`-B`/`-C` select a section. Replace PATH with the installed file's path;
-quote paths containing spaces. Alternatively, read with explicit Python UTF-8:
-
-```bash
-python -X utf8 -c "import sys; from pathlib import Path; sys.stdout.reconfigure(encoding='utf-8'); print(Path(sys.argv[1]).read_text(encoding='utf-8'))" "PATH"
-```
-
-`Get-Content -Encoding UTF8` controls input decoding, not captured stdout.
-Avoid PowerShell content cmdlets and piping native readers through
-`Select-String`, `Select-Object` or `Where-Object`: they may re-encode stdout.
-Filter inside rg or Python instead. Apply UTF-8 reading to project files too;
-do not combine a safe skill read with an unsafe README read. Do not change
-global shell settings.
+# Использование БСП 3.1.11 в прикладном коде
 
 ## Workflow
 
@@ -131,8 +110,7 @@ catalog: use the complete scenario, not an isolated matching name.
 
 Replace SKILL_DIR with this installed skill directory, CF_EXPORT with the
 export root containing `CommonModules/`, and MODULE/METHOD with real names.
-The export is read-only and not bundled. Python UTF-8 mode keeps CLI output
-readable on Windows without changing global settings.
+The export is read-only and not bundled.
 
 ```bash
 # Signature, region, documentation, source path and line range.
